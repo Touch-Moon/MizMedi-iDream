@@ -10,7 +10,8 @@
 .staff__content {
   height: 100%;
   max-width: 1440px;
-  margin: 0 auto;
+  /* 가운데 정렬 → 우측 정렬 */
+  margin: 0 0 0 auto;
   padding: 0px;
   display: grid;
   align-content: start;
@@ -75,7 +76,8 @@
 .staff__grid {
   width: 100%;
   max-width: 1440px;
-  margin: 0 auto;
+  /* 가운데 정렬 → 우측 정렬 */
+  margin: 0 0 0 auto;
   display: flex;
   flex-direction: row;
   gap: 0;  
