@@ -1,0 +1,268 @@
+@use "../../../styles/homepage/mixins" as m;
+
+@include m.hpKeyframesTextUp();
+
+.facilities {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.facilities__bg {
+  position: absolute;
+  inset: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: block;
+    z-index: 1;
+  }
+}
+
+.facilities__bgImage {
+  object-fit: cover;
+}
+
+.facilities__bgTop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  will-change: opacity;
+}
+
+.facilities__bgTop--visible {
+  opacity: 1;
+}
+
+.facilities__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.facilities__content {
+  position: relative;
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  z-index: 3;
+}
+
+.facilities__header {
+  position: absolute;
+  left: calc(100% * 115px/1440px);
+  top: 18%;
+}
+
+.facilities__title {
+  margin: 0;
+  font-size: 62px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.facilities__desc {
+  margin: 16px 0 0;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.facilities__content--visible .facilities__title {
+  animation: hpTextUp 0.8s ease forwards;
+}
+
+.facilities__content--visible .facilities__desc {
+  animation: hpTextUp 0.8s ease 0.2s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facilities__title,
+  .facilities__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .facilities__navImages > button {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .facilities__navBtns {
+    opacity: 0.95;
+    transform: none;
+    animation: none;
+  }
+}
+
+.facilities__navContent {
+  position: absolute;
+  left: 151px;
+  bottom: 82px;
+  width: 1127.04px;
+  height: 100px;
+}
+
+.facilities__navBtns {
+  position: absolute;
+  left: 0;
+  top: 25px;
+  width: 1127.04px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: opacity, transform;
+}
+
+@keyframes facilitiesNavBtnsInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+}
+
+.facilities__navBtn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  width: 29px;
+  height: 53px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.facilities__navImages {
+  position: absolute;
+  left: 49px;
+  top: 0;
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+}
+
+@keyframes facilitiesThumbInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.facilities__thumbBtn {
+  position: relative;
+  width: 160px;
+  height: 100px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.facilities__navImages > button {
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: opacity, transform;
+}
+
+.facilities__content--visible .facilities__navImages > button {
+  animation: facilitiesThumbInUp 0.7s ease forwards;
+}
+
+/* header(0.8s + 0.2s) 종료 후(≈1.0s)부터 순차 실행 */
+.facilities__content--visible .facilities__navImages > button:nth-child(1) {
+  animation-delay: 1.05s;
+}
+.facilities__content--visible .facilities__navImages > button:nth-child(2) {
+  animation-delay: 1.17s;
+}
+.facilities__content--visible .facilities__navImages > button:nth-child(3) {
+  animation-delay: 1.29s;
+}
+.facilities__content--visible .facilities__navImages > button:nth-child(4) {
+  animation-delay: 1.41s;
+}
+.facilities__content--visible .facilities__navImages > button:nth-child(5) {
+  animation-delay: 1.53s;
+}
+.facilities__content--visible .facilities__navImages > button:nth-child(6) {
+  animation-delay: 1.65s;
+}
+.facilities__content--visible .facilities__navImages > button:nth-child(7) {
+  animation-delay: 1.77s;
+}
+
+.facilities__content--visible .facilities__navBtns {
+  /* navImages(마지막 딜레이 1.65s + duration 0.7s) 종료 후 */
+  animation: facilitiesNavBtnsInUp 0.7s ease forwards;
+  animation-delay: 2.5s;
+}
+
+.facilities__thumbBtn--active {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 0;
+}
+
+.facilities__thumbImg {
+  object-fit: cover;
+}
+
+.facilities__more {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 100px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.facilities__moreBg {
+  position: absolute;
+  inset: 0;
+  background: #007a8c;
+  opacity: 0.5;
+}
+
+.facilities__moreText {
+  position: relative;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+}
+

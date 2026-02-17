@@ -1,26 +1,58 @@
-@import "tailwindcss";
+@import "pretendard/dist/web/static/pretendard.css";
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #000000;
+  --hp-color-white: #ffffff;
+  --hp-color-black: #000000;
+  --hp-color-teal: #007a8c;
+  --hp-color-gold: #cea869;
+  --hp-color-gray-600: #888888;
+  --hp-color-gray-700: #555555;
+
+  /* type scale */
+  --hp-font-14: 14px;
+  --hp-font-16: 16px;
+  --hp-font-18: 18px;
+  --hp-font-24: 24px;
+  --hp-font-48: 48px;
+  --hp-font-56: 56px;
+  --hp-font-62: 62px;
+
+  --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes hpTextUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+  word-break: keep-all;
 }

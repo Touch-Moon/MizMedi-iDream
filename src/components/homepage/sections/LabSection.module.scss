@@ -1,0 +1,312 @@
+.lab {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  background: #ffffff;
+  color: #000000;
+  overflow: hidden;
+}
+
+.lab__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.lab__bgBase {
+  position: absolute;
+  inset: 0;
+}
+
+.lab__bgTop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  will-change: opacity;
+}
+
+.lab__bgTop--visible {
+  opacity: 1;
+}
+
+.lab__bgImage {
+  object-fit: cover;
+  filter: grayscale(1) blur(4px);
+  transform: scale(1.06);
+  will-change: transform, filter;
+}
+
+.lab__content {
+  position: relative;
+  z-index: 3;
+  height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 48px;
+  padding-left: calc(100% * 115px/1440px);
+}
+
+.lab__navSection {
+  position: absolute;
+  left: 48px;
+  top: 406px;
+}
+
+.lab__contentSection {
+  position: relative;
+  min-width: 0; 
+  padding-top: calc(100% * 80px/1024px);
+}
+
+.lab__trackWrap {
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+
+.lab__header {
+  z-index: 50;
+  position: absolute;
+  top: 18%;
+  left: calc(100% * 115px/1440px);
+}
+
+.lab__title {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(24px);
+  color: #000;
+}
+
+.lab__desc {
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0;
+  max-width: 882px;
+  transform: translateY(24px);
+}
+
+.lab__content--visible .lab__title {
+  animation: labTextUp 0.8s ease forwards;
+}
+
+.lab__content--visible .lab__desc {
+  animation: labTextUp 0.8s ease 0.2s forwards;
+}
+
+@keyframes labTextUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab__title,
+  .lab__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .lab__trackItem {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .lab__pager {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* 오른쪽은 화면 끝까지 트랙이 뻗도록 */
+.lab__track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  overflow-x: visible;
+  overflow-y: visible;
+  position: relative;
+  z-index: 1;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.lab__trackItem {
+  width: 432px;
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.lab__content--visible .lab__trackItem {
+  animation: labItemUp 0.7s ease forwards;
+  animation-delay: var(--lab-item-delay, 1050ms);
+}
+
+@keyframes labItemUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lab__cardImage {
+  position: relative;
+  width: 432px;
+  height: 270px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.lab__cardImg {
+  object-fit: cover;
+}
+
+.lab__cardTitle {
+  margin: 0;
+  padding: 16px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.lab__pager {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 32px;
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: opacity, transform;
+}
+
+.lab__content--visible .lab__pager {
+  animation: labPagerInUp 0.7s ease forwards;
+  animation-delay: var(--lab-pager-delay, 2250ms);
+}
+
+@keyframes labPagerInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lab__pagerBtn {
+  appearance: none;
+  border: 0;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 80px;
+  padding: 4px 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.lab__pagerIcon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.lab__pagerIcon--disabled {
+  opacity: 0.5;
+}
+
+.lab__pagerHit {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  cursor: pointer;
+}
+
+.lab__pagerHit--prev {
+  left: 0;
+}
+
+.lab__pagerHit--next {
+  right: 0;
+}
+
+.lab__pagerHit:disabled {
+  cursor: default;
+}
+
+.lab__pagerCount {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.lab__nextFab {
+  appearance: none;
+  border: 0;
+  background: #000000;
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab__nextFab:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

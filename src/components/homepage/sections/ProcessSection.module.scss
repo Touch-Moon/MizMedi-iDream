@@ -1,0 +1,221 @@
+.process {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.process__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.process__bgImage {
+  object-fit: cover;
+}
+
+.process__bgDim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.process__content {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  align-content: start;
+  gap: 56px;
+  z-index: 3;
+  header {
+    position: absolute;
+    top: 36.63%;
+    left: calc(100% * 1/12);
+    
+  }
+}
+
+.process__title {
+  margin: 0;
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.process__desc {
+  margin: 12px 0 0;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.process__content--visible .process__title {
+  animation: processTextUp 0.8s ease forwards;
+}
+
+.process__content--visible .process__desc {
+  animation: processTextUp 0.8s ease 0.2s forwards;
+}
+
+.process__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  height: 100vh;
+  align-items: end;
+  
+}
+
+.process__step {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+    height: calc(100% * 235 / 1024);
+    opacity: 0;
+    transition: height 0.8s ease, opacity 0.6s ease;
+}
+
+.process__content--visible .process__step:nth-child(1) {
+  opacity: 1;
+  transition-delay: 1s;
+}
+
+.process__content--visible .process__step:nth-child(2) {
+  opacity: 1;
+  transition-delay: 1.2s;
+}
+
+.process__content--visible .process__step:nth-child(3) {
+  opacity: 1;
+  transition-delay: 1.4s;
+}
+
+.process__content--visible .process__step:nth-child(4) {
+  opacity: 1;
+  transition-delay: 1.6s;
+}
+
+.process__content--visible .process__step:nth-child(5) {
+  opacity: 1;
+  transition-delay: 1.8s;
+}
+
+.process__content--visible .process__step:nth-child(1) {
+  height: calc(100% * 235 / 1024);
+}
+
+.process__content--visible .process__step:nth-child(2) {
+  height: calc(100% * 333 / 1024);
+}
+
+.process__content--visible .process__step:nth-child(3) {
+  height: calc(100% * 448 / 1024);
+}
+
+.process__content--visible .process__step:nth-child(4) {
+  height: calc(100% * 549 / 1024);
+}
+
+.process__content--visible .process__step:nth-child(5) {
+  height: calc(100% * 655 / 1024);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+@keyframes processTextUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process__title,
+  .process__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .process__step {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+.process__stepIcon {
+  width: 120px;
+  height: 120px;
+  position: relative;
+}
+
+.process__stepTag {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+}
+
+.process__stepTagBg {
+  width: 74px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 1);
+  border: 1px solid rgba(255, 255, 255, 1);
+}
+
+.process__stepTagText {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  padding-left: 4px 8px;
+}
+
+.process__stepTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  opacity: 0.95;
+}
+
+.process__stepTitleLine {
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  padding-top:4px;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}

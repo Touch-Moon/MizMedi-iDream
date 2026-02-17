@@ -1,0 +1,76 @@
+.sectionNav {
+  position: fixed;
+  left: auto;
+  right: calc(100% * 40px/1440px);
+  bottom: calc(100% * 40px/1024px);
+  top: auto;
+  transform: none;
+  width: 16px;
+  height: 212px;
+  z-index: 900;
+
+  /* theme vars */
+  --sectionNav-color: var(--hp-color-white);
+  --sectionNav-inactive-opacity: 0.4;
+  --sectionNav-active-dot-size: 12px;
+}
+
+.sectionNav--white {
+  --sectionNav-color: var(--hp-color-white);
+}
+
+.sectionNav--teal {
+  --sectionNav-color: var(--hp-color-teal);
+}
+
+.sectionNav__item {
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sectionNav-color);
+  cursor: pointer;
+}
+
+.sectionNav__ring {
+  position: absolute;
+  left: 0.6px;
+  top: 0.6px;
+  width: 14.8px;
+  height: 14.8px;
+  border-radius: 999px;
+  border: 1.2px solid var(--sectionNav-color);
+  opacity: var(--sectionNav-inactive-opacity);
+}
+
+.sectionNav__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6.6667px;
+  height: 6.6667px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: var(--sectionNav-color);
+  opacity: var(--sectionNav-inactive-opacity);
+}
+
+.sectionNav__item--active .sectionNav__ring,
+.sectionNav__item--active .sectionNav__dot {
+  opacity: 1;
+}
+
+.sectionNav__item--active .sectionNav__dot {
+  width: var(--sectionNav-active-dot-size);
+  height: var(--sectionNav-active-dot-size);
+}
+
+@media (max-width: 767px) {
+  .sectionNav {
+    display: none;
+  }
+}
+

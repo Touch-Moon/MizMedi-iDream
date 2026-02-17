@@ -1,0 +1,334 @@
+.footer {
+  /* CSS Module 훅(해시 클래스) - 전역 section-footer 스타일과 함께 사용 */
+  position: relative;
+}
+
+:global(.section-footer) {
+  position: relative;
+  padding-top: 0;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+:global(.section-footer__background) {
+  position: relative;
+}
+
+:global(.section-footer__bg) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+:global(.section-footer__bgImage) {
+  object-fit: cover;
+  z-index: 1;
+}
+
+:global(.section-footer__bgDim) {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+:global(.section-footer__top) {
+  position: relative;
+  z-index: 1;
+  padding: 107px 40px 100px;
+  display: flex;
+  justify-content: center;
+}
+
+:global(.section-footer__main) {
+  width: 100%;
+  max-width: 1360px;
+}
+
+:global(.section-footer__hero-row) {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 164px;
+  padding-bottom: 24px;
+}
+
+:global(.section-footer__hero-left) {
+  width: 410px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+:global(.section-footer__hero-heading) {
+  display: grid;
+  gap: 15px;
+  padding-bottom: 40px;
+}
+
+:global(.section-footer__hero-kicker) {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-bottom: 16px;
+}
+
+:global(.section-footer__hero-title) {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+:global(.section-footer__hero-desc p) {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0em;
+  line-height: 1.4;
+}
+
+:global(.section-footer__btn) {
+  appearance: none;
+  border: 0;
+  padding: 16px 40px 16px 16px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: block;
+  gap: 8px;
+  border-radius: 8px;
+  background: #007A8C;
+  position: relative;
+}
+
+:global(.section-footer__btn-bg) {
+  width: 134px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+:global(.section-footer__btn-label) {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+:global(.section-footer__btn-arrow) {
+  display: inline;
+  width: auto;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+:global(.section-footer__floor-guide) {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  justify-items: end;
+}
+
+:global(.section-footer__floor-label-title) {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+:global(.section-footer__floor-label-desc) {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  opacity: 0.9;
+  max-width: 786px;
+  text-align: right;
+}
+
+:global(.section-footer__sns-wrap) {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+:global(.section-footer__sns-item) {
+  display: inline-flex;
+  align-items: center;
+}
+:global(.section-footer__sns-row) {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+:global(.section-footer__quick-wrap) {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+:global(.section-footer__quick-item) {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-radius: 20px;
+  background: transparent;
+  color: #ffffff;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+:global(.section-footer__quick-label) {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+:global(.section-footer__bottom) {
+  position: relative;
+  z-index: 1;
+  padding: 56px 40px 64px;
+  background: #222222;
+}
+
+:global(.section-footer__content) {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  gap: 70px;
+}
+
+:global(.section-footer__menu) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+:global(.section-footer__menuSlot) {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+:global(.section-footer__menu-item) {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+:global(.section-footer__menu-divider) {
+  width: 1px;
+  height: 12px;
+  background: rgba(174, 174, 174, 0.8);
+}
+
+:global(.section-footer__bottom-row) {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+}
+
+:global(.section-footer__info-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+:global(.section-footer__info-rows) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:global(.section-footer__info-text) {
+  font-size: 16px;
+  font-weight: 700;
+  color: #888888;
+}
+
+:global(.section-footer__info-divider) {
+  width: 1px;
+  height: 12px;
+  background: #555555;
+}
+
+:global(.section-footer__copyright) {
+  margin: 24px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #888888;
+}
+
+:global(.section-footer__badge) {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  justify-items: end;
+}
+
+:global(.section-footer__badge-inner) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+:global(.section-footer__badge-label) {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #888888;
+  text-align: right;
+}
+
+:global(.section-footer__floor-labels) {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin: 0 auto;
+}
+
+:global(.section-footer__icons) {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 16px;
+}
+
+:global(.section-footer__icon-item) {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  :global(.section-footer__hero-row) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :global(.section-footer__floor-guide) {
+    justify-items: start;
+  }
+  :global(.section-footer__floor-label-desc) {
+    text-align: left;
+  }
+  :global(.section-footer__bottom-row) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

@@ -1,0 +1,262 @@
+@use "../../../styles/homepage/mixins" as m;
+
+@include m.hpKeyframesTextUp();
+
+.review {
+  position: relative;
+  height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.review__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.review__bgImage {
+  object-fit: cover;
+}
+
+.review__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.review__content {
+  position: relative;
+  height: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  z-index: 3;
+}
+
+.review__header {
+  position: absolute;
+  left: calc(100% * 115px/1440px);
+  top: 18%;
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.review__title {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.review__desc {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.review__content--visible .review__title {
+  animation: hpTextUp 0.8s ease forwards;
+}
+
+.review__content--visible .review__desc {
+  animation: hpTextUp 0.8s ease 0.2s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review__title,
+  .review__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.review__stack {
+  position: absolute;
+  left: calc(100% * 115px/1440px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+.review__cards {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  transition: transform 450ms ease;
+  will-change: transform;
+}
+
+@keyframes reviewCardIn {
+  0% {
+    opacity: 0;
+    transform: translateX(72px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.review__card {
+  border-radius: 16px;
+  background: #ffffff;
+  color: #000000;
+  width: 360px;
+  height: auto;
+  padding: 40px 32px;
+  display: grid;
+  gap: 16px;
+  opacity: 0;
+  transform: translateX(72px);
+  will-change: opacity, transform;
+}
+
+.review__content--visible .review__card {
+  animation: reviewCardIn 0.75s ease forwards;
+}
+
+/* header(0.8s + 0.2s) 종료 후(≈1.0s)부터 순차 실행 */
+.review__content--visible .review__card:nth-child(1) {
+  animation-delay: 1.05s;
+}
+.review__content--visible .review__card:nth-child(2) {
+  animation-delay: 1.17s;
+}
+.review__content--visible .review__card:nth-child(3) {
+  animation-delay: 1.29s;
+}
+.review__content--visible .review__card:nth-child(4) {
+  animation-delay: 1.41s;
+}
+.review__content--visible .review__card:nth-child(5) {
+  animation-delay: 1.53s;
+}
+.review__content--visible .review__card:nth-child(6) {
+  animation-delay: 1.65s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review__card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.review__cardTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  height: 62px;
+}
+
+.review__cardBody {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+  /* 5줄 고정 + 5줄 초과 시 말줄임(...) */
+  height: calc(1.5em * 5);
+  overflow: hidden;
+  display: -webkit-box;
+  line-clamp: 5;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+
+.review__cardMeta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.review__cardMetaDivider {
+  width: 1px;
+  height: 12px;
+  background: #aeaeae;
+}
+
+.review__pager {
+  display: flex;
+  align-items: center;
+}
+
+@keyframes reviewPagerInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.review__pagerBtn {
+  appearance: none;
+  border: 0;
+  border-radius: 80px;
+  padding: 6px 16px;
+  background: #000000;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: opacity, transform;
+}
+
+.review__content--visible .review__pagerBtn {
+  animation: reviewPagerInUp 0.7s ease forwards;
+  /* 카드(최대 딜레이 1.41s + duration 0.75s) 이후 자연스럽게 */
+  animation-delay: 2.25s;
+}
+
+.review__pagerArrow {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.review__pagerArrow:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.review__pagerCount {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review__pagerBtn {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+

@@ -1,0 +1,204 @@
+@use "../../../styles/homepage/mixins" as m;
+
+@include m.hpKeyframesTextUp();
+
+.strength {
+  @include m.hpSectionBase();
+}
+
+.strength__bg {
+  @include m.hpBgLayer();
+}
+
+.strength__bgImage {
+  @include m.hpBgImage();
+}
+
+.strength__overlay {
+  /* VisionMissionSection(.visionMission__overlay)와 동일 폭(1440px * 4/12 = 480px) */
+  @include m.hpLeftOverlay($left-width: 480px);
+}
+
+.strength__content {
+  @include m.hpContentGrid($left-col: 504px);
+}
+
+.strength__left {
+  @include m.hpLeftColumn();
+}
+
+.strength__headTitle {
+  @include m.hpHeadTitle($width: 363px, $gap: 39px);
+}
+
+.strength__tabs {
+  @include m.hpTabs();
+}
+
+.strength__tab {
+  @include m.hpTab();
+}
+
+.strength__tabBar {
+  @include m.hpTabBar();
+}
+
+.strength__tab--active .strength__tabBar {
+  width: 100%;
+}
+
+.strength__tabText {
+  font-size: var(--hp-font-16);
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.strength__tab--active .strength__tabText {
+  color: var(--hp-color-gold);
+}
+
+.strength__titleWrap {
+  @include m.hpTitleWrap();
+}
+
+.strength__kicker {
+  @include m.hpKickerBase();
+}
+
+.strength__title {
+  @include m.hpTitleBase();
+}
+
+.strength__desc {
+  @include m.hpDescBase(0.9);
+}
+
+.strength__content--visible .strength__kicker {
+  animation: hpTextUp 0.8s ease forwards;
+}
+
+.strength__content--visible .strength__title {
+  animation: hpTextUp 0.8s ease 0.1s forwards;
+}
+
+.strength__content--visible .strength__desc {
+  animation: hpTextUp 0.8s ease 0.2s forwards;
+}
+
+.strength__right {
+  position: relative;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+
+.strength__grid {
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 180px);
+  gap: 23px;
+}
+
+@keyframes strengthItemInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes strengthItemInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.strength__item {
+  width: 180px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(42px);
+  will-change: opacity, transform;
+}
+
+/* left 타이틀 애니메이션 종료(≈1.0s) 이후부터 순차 실행 */
+.strength__content--visible .strength__item {
+  animation: strengthItemInUp 0.75s ease forwards;
+}
+
+/* 1~3: 위에서 아래로 내려오며 FadeIn */
+.strength__content--visible .strength__item:nth-child(1),
+.strength__content--visible .strength__item:nth-child(2),
+.strength__content--visible .strength__item:nth-child(3) {
+  animation-name: strengthItemInDown;
+}
+
+.strength__content--visible .strength__item:nth-child(1) {
+  animation-delay: 1.05s;
+}
+.strength__content--visible .strength__item:nth-child(2) {
+  animation-delay: 1.17s;
+}
+.strength__content--visible .strength__item:nth-child(3) {
+  animation-delay: 1.29s;
+}
+.strength__content--visible .strength__item:nth-child(4) {
+  animation-delay: 1.41s;
+}
+.strength__content--visible .strength__item:nth-child(5) {
+  animation-delay: 1.53s;
+}
+.strength__content--visible .strength__item:nth-child(6) {
+  animation-delay: 1.65s;
+}
+
+.strength__itemIcon {
+  width: 180px;
+  height: 180px;
+  position: relative;
+  filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.25));
+}
+
+.strength__itemIconImage {
+  object-fit: contain;
+}
+
+.strength__itemText {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strength__kicker,
+  .strength__title,
+  .strength__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .strength__item {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+

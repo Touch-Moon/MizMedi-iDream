@@ -1,0 +1,267 @@
+@use "../../../styles/homepage/mixins" as m;
+
+@include m.hpKeyframesTextUp();
+
+.areas {
+  @include m.hpSectionBase();
+}
+
+.areas__bg {
+  @include m.hpBgLayer();
+}
+
+.areas__bgImage {
+  @include m.hpBgImage();
+}
+
+/* PerformanceSection 포맷과 동일: bg 내부 overlay */
+.areas__overlay {
+  /* VisionMissionSection(.visionMission__overlay)와 동일 폭(1440px * 4/12 = 480px) */
+  @include m.hpLeftOverlay($left-width: 480px);
+}
+
+.areas__content {
+  @include m.hpContentGrid($left-col: 504px);
+}
+
+.areas__left {
+  @include m.hpLeftColumn();
+}
+
+.areas__headTitle {
+  @include m.hpHeadTitle($width: 363px, $gap: 39px);
+}
+
+.areas__tabs {
+  @include m.hpTabs();
+}
+
+.areas__tab {
+  @include m.hpTab();
+}
+
+.areas__tabBar {
+  @include m.hpTabBar();
+}
+
+.areas__tab--active .areas__tabBar {
+  width: 100%;
+}
+
+.areas__tabText {
+  font-size: var(--hp-font-16);
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.areas__tab--active .areas__tabText {
+  color: var(--hp-color-gold);
+}
+
+.areas__titleWrap {
+  @include m.hpTitleWrap();
+}
+
+.areas__kicker {
+  @include m.hpKickerBase();
+}
+
+.areas__title {
+  @include m.hpTitleBase();
+}
+
+.areas__desc {
+  @include m.hpDescBase(0.9);
+}
+
+.areas__content--visible .areas__kicker {
+  animation: hpTextUp 0.8s ease forwards;
+}
+
+.areas__content--visible .areas__title {
+  animation: hpTextUp 0.8s ease 0.1s forwards;
+}
+
+.areas__content--visible .areas__desc {
+  animation: hpTextUp 0.8s ease 0.2s forwards;
+}
+
+.areas__right {
+  position: relative;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+
+/* 오른쪽 콘텐츠는 화면 우측 끝까지 확장될 수 있도록 */
+.areas__rightInner {
+  width: calc(100% + (100vw - 1375px) / 2);
+  margin-right: calc((100vw - 1375px) / -2);
+  display: grid;
+  gap: 26px;
+  align-items: center;
+}
+
+.areas__menu {
+  margin: 0;
+  /* 가로 스크롤은 유지하되, 내부 컨텐츠(그림자/포커스 등)가 위아래로 잘리지 않도록 여유 공간 확보 */
+  padding: 12px 40px 18px 0;
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes areasMenuItemIn {
+  0% {
+    opacity: 0;
+    transform: translateX(72px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.areas__menuItem {
+  width: 240px;
+  scroll-snap-align: start;
+  opacity: 0;
+  transform: translateX(72px);
+  will-change: opacity, transform;
+}
+
+.areas__content--visible .areas__menuItem {
+  animation: areasMenuItemIn 0.7s ease forwards;
+}
+
+/* headTitle(0.8s, 마지막 딜레이 0.2s) 종료 후(≈1.0s)부터 순차 실행 */
+.areas__content--visible .areas__menuItem:nth-child(1) {
+  animation-delay: 1.05s;
+}
+.areas__content--visible .areas__menuItem:nth-child(2) {
+  animation-delay: 1.15s;
+}
+.areas__content--visible .areas__menuItem:nth-child(3) {
+  animation-delay: 1.25s;
+}
+.areas__content--visible .areas__menuItem:nth-child(4) {
+  animation-delay: 1.35s;
+}
+.areas__content--visible .areas__menuItem:nth-child(5) {
+  animation-delay: 1.45s;
+}
+.areas__content--visible .areas__menuItem:nth-child(6) {
+  animation-delay: 1.55s;
+}
+.areas__content--visible .areas__menuItem:nth-child(7) {
+  animation-delay: 1.65s;
+}
+.areas__content--visible .areas__menuItem:nth-child(8) {
+  animation-delay: 1.75s;
+}
+.areas__content--visible .areas__menuItem:nth-child(9) {
+  animation-delay: 1.85s;
+}
+.areas__content--visible .areas__menuItem:nth-child(10) {
+  animation-delay: 1.95s;
+}
+
+.areas__menuTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.areas__menuFrames {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  width: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 1);
+}
+
+.areas__menuFrameItem {
+  margin: 0;
+}
+
+.areas__menuDotFrame {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 24px;
+  gap: 10px;
+  background: transparent;
+  color: #000000;
+  text-decoration: none;
+}
+
+/* Figma에서 두 번째 줄부터 상단 stroke가 들어가는 형태를 재현 */
+.areas__menuFrameItem + .areas__menuFrameItem .areas__menuDotFrame {
+  border-top: 1px solid rgba(229, 229, 229, 1);
+}
+
+.areas__menuDotText {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.areas__contentBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 27px;
+  height: 53px;
+}
+
+.areas__contentBtnButton {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  height: 53px;
+  width: 30px;
+  display: grid;
+  place-items: center;
+  line-height: 0;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.areas__contentBtnButton:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .areas__kicker,
+  .areas__title,
+  .areas__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .areas__menuItem {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
