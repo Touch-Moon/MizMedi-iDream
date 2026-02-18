@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MizMedi 난임센터 - 아이드림센터",
+  title: "미즈메디 - 아이드림센터",
   description: "MizMedi iDreamCenter Homepage",
 };
 
