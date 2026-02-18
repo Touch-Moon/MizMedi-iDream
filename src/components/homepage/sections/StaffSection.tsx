@@ -45,12 +45,14 @@ const DOCTOR_IMAGE_VERSION = "2026-02-15-0146";
 export default function StaffSection({ elementId }: StaffSectionProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isHoverEnabled, setIsHoverEnabled] = useState(false);
   const contentRef = useInViewClass<HTMLDivElement>(styles["staff__content--visible"], 0.4);
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isInViewport, setIsInViewport] = useState(false);
   const wasInViewportRef = useRef(false);
   const [stage, setStage] = useState<"idle" | "intro" | "running">("idle");
   const introTimerRef = useRef<number | null>(null);
+  const hoverEnableTimerRef = useRef<number | null>(null);
   const INTRO_STAGGER_MS = 220;
   const INTRO_ANIM_MS = 700;
 
@@ -72,9 +74,11 @@ export default function StaffSection({ elementId }: StaffSectionProps) {
         if (nextInView && !wasInViewportRef.current) {
           setHoveredIndex(null);
           setActiveIndex(0);
+          setIsHoverEnabled(false);
           setStage("intro");
         }
         if (!nextInView && wasInViewportRef.current) {
+          setIsHoverEnabled(false);
           setStage("idle");
         }
         wasInViewportRef.current = nextInView;
@@ -87,6 +91,7 @@ export default function StaffSection({ elementId }: StaffSectionProps) {
     return () => {
       observer.disconnect();
       if (introTimerRef.current) window.clearTimeout(introTimerRef.current);
+      if (hoverEnableTimerRef.current) window.clearTimeout(hoverEnableTimerRef.current);
     };
   }, []);
 
@@ -102,6 +107,23 @@ export default function StaffSection({ elementId }: StaffSectionProps) {
 
     return () => {
       if (introTimerRef.current) window.clearTimeout(introTimerRef.current);
+    };
+  }, [isInViewport, stage]);
+
+  useEffect(() => {
+    if (!isInViewport) return;
+
+    if (hoverEnableTimerRef.current) window.clearTimeout(hoverEnableTimerRef.current);
+    setIsHoverEnabled(false);
+
+    if (stage !== "running") return;
+
+    hoverEnableTimerRef.current = window.setTimeout(() => {
+      setIsHoverEnabled(true);
+    }, 2000);
+
+    return () => {
+      if (hoverEnableTimerRef.current) window.clearTimeout(hoverEnableTimerRef.current);
     };
   }, [isInViewport, stage]);
 
@@ -160,8 +182,12 @@ export default function StaffSection({ elementId }: StaffSectionProps) {
                 zIndex: STAFF.length - idx,
                 ["--staff-intro-delay" as never]: `${idx * INTRO_STAGGER_MS}ms` as never,
               }}
-              onMouseEnter={stage === "running" ? () => setHoveredIndex(idx) : undefined}
-              onMouseLeave={stage === "running" ? () => setHoveredIndex(null) : undefined}
+              onMouseEnter={
+                stage === "running" && isHoverEnabled ? () => setHoveredIndex(idx) : undefined
+              }
+              onMouseLeave={
+                stage === "running" && isHoverEnabled ? () => setHoveredIndex(null) : undefined
+              }
             >
               <div className={styles.staff__cardImage}>
                 <Image

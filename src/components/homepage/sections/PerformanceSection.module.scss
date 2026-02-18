@@ -169,7 +169,6 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  padding: 192px 0;
 }
 
 .performance__numbersTop,
@@ -180,11 +179,11 @@
 }
 
 .performance__numbersTop {
-  padding-bottom: 92px;
+  padding-bottom: min(92px, 8.984375vh);
 }
 
 .performance__numbersBottom {
-  padding-top: 92px;
+  padding-top: min(92px, 8.984375vh);
 }
 
 .performance__numbersTitle {
